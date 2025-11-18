@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Guard AI - Digital Support</title>
+<link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="components/navbar.js"></script>
+    <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <custom-navbar></custom-navbar>
+    <custom-header></custom-header>
+<main class="flex-grow w-full px-8 py-8 bg-gradient-to-r from-indigo-600 to-purple-600 text-white" id="services">
+<section class="text-center mb-12">
+                <p class="text-xl text-white max-w-2xl mx-auto">
+                Voice Guard AI - Your 24/7 digital support assistant ready to help with any issue,
+Simply select your problem area and we'll connect you instantly.
+            </p>
+</section>
+<div class="grid grid-cols-1 gap-8 flex justify-center items-center">
+        <!-- Unified Support Form -->
+        <div class="bg-white rounded-xl shadow-lg overflow-hidden p-8 max-w-3xl mx-auto w-full">
+<h2 class="text-2xl font-bold text-gray-800 mb-6">Submit Your Support Request</h2>
+            <form id="supportForm">
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2" for="issueType">Issue Type</label>
+                    <select id="issueType" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-black">
+                        <option value="">Select issue type...</option>
+                        <option value="billing">Billing Issues</option>
+                        <option value="technical">Technical Support</option>
+                        <option value="general">General Questions</option>
+                        <option value="shipping">Shipping & Delivery</option>
+                        <option value="security">Account Security</option>
+                        <option value="documentation">Documentation</option>
+                    </select>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2" for="serviceType">Company Type</label>
+                    <select id="serviceType" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-black hovered-element">
+                        <option value="">Select company...</option>
+                        <option value="google">Google</option>
+                        <option value="microsoft">Microsoft</option>
+                        <option value="apple">Apple</option>
+                        <option value="amazon">Amazon</option>
+                        <option value="meta">Meta</option>
+                        <option value="netflix">Netflix</option>
+                        <option value="tesla">Tesla</option>
+                        <option value="nvidia">Nvidia</option>
+                        <option value="ibm">IBM</option>
+                        <option value="oracle">Oracle</option>
+                    </select>
+</div>
+                <div id="serviceInfo" class="hidden mb-6 p-4 bg-indigo-50 rounded-lg">
+                    <h4 class="font-medium text-indigo-800 mb-2">Service Information</h4>
+                    <p id="serviceDescription" class="text-gray-600"></p>
+                    <p id="serviceHours" class="text-sm text-gray-500 mt-1"></p>
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2" for="description">Describe Your Issue (Optional)</label>
+<textarea id="description" rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-black" placeholder="Please describe your issue in detail..."></textarea>
+</div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 mb-2">Phone Number</label>
+                    <input type="tel" id="phoneNumber" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-black" placeholder="Enter your phone number" maxlength="10" pattern="[0-9]{10}" required>
+</div>
+<div class="mb-6" id="callbackFields" style="display: none;">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 mb-2" for="PhoneNumber">Phone Number</label>
+                            <input type="tel" id="phoneNumber" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-black" maxlength="10" pattern="[0-9]{10}">
+</div>
+                        <div>
+                            <label class="block text-gray-700 mb-2" for="bestTime">Best Time to Call</label>
+                            <input type="text" id="bestTime" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" placeholder="e.g. 2-5pm weekdays">
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg flex items-center justify-center w-full">
+                    <i data-feather="phone" class="mr-2"></i> Call Support
+                </button>
+</form>
+        </div>
+</div>
+        <!-- Support Modal (hidden by default) -->
+        <div id="supportModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+            <div class="bg-white rounded-xl p-8 max-w-md w-full">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="modalTitle" class="text-2xl font-bold text-indigo-800">Support Request Submitted</h3>
+                    <button id="closeModal" class="text-gray-500 hover:text-gray-700">
+                        <i data-feather="x"></i>
+                    </button>
+                </div>
+                <div class="text-center mb-6">
+                    <div class="bg-indigo-100 rounded-full w-32 h-32 flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="check-circle" class="text-green-500 w-16 h-16"></i>
+                    </div>
+                    <p id="modalMessage" class="text-gray-600">Your support request has been received. A specialist will contact you soon.</p>
+                </div>
+                <div class="flex justify-center">
+                    <button id="closeModalBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg flex items-center">
+                        <i data-feather="check" class="mr-2"></i> OK
+                    </button>
+                </div>
+            </div>
+        </div>
+</main>
+
+    <custom-footer></custom-footer>
+<script>
+    feather.replace();
+
+    // Company type information
+    const serviceInfo = {
+        google: { description: "Premium support for Google Workspace and Cloud services", hours: "24/7 support with Google-certified engineers" },
+        microsoft: { description: "Dedicated support for Microsoft 365 and Azure services", hours: "24/7 Microsoft-certified support" },
+        apple: { description: "Enterprise support for Apple devices and services", hours: "Business hours with Apple-certified technicians" },
+        amazon: { description: "AWS support and e-commerce platform assistance", hours: "24/7 AWS-certified support" },
+        meta: { description: "Support for Meta business products and advertising", hours: "Extended business hours with Meta specialists" },
+        netflix: { description: "Content delivery and streaming platform support", hours: "24/7 platform operations support" },
+        tesla: { description: "Enterprise support for Tesla energy and automotive products", hours: "Business hours with Tesla-certified engineers" },
+        nvidia: { description: "GPU computing and AI platform support", hours: "24/7 Nvidia-certified support" },
+        ibm: { description: "IBM Cloud and enterprise software support", hours: "24/7 IBM-certified engineers" },
+        oracle: { description: "Oracle Cloud and database support", hours: "24/7 Oracle-certified support" }
+    };
+
+    // Show service info when selected
+    document.getElementById('serviceType').addEventListener('change', function() {
+        const serviceInfoDiv = document.getElementById('serviceInfo');
+        const selectedService = this.value;
+
+        if (selectedService) {
+            serviceInfoDiv.classList.remove('hidden');
+            document.getElementById('serviceDescription').textContent = serviceInfo[selectedService].description;
+            document.getElementById('serviceHours').textContent = serviceInfo[selectedService].hours;
+        } else {
+            serviceInfoDiv.classList.add('hidden');
+        }
+    });
+
+    // Force phone input to numeric only
+    document.getElementById('phoneNumber').addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+
+    // Form submission
+    document.getElementById('supportForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const issueType = document.getElementById('issueType').value;
+        const serviceType = document.getElementById('serviceType').value;
+        const phoneNumber = document.getElementById('phoneNumber').value;
+
+        // Required fields validation (description is optional)
+        if (!serviceType) {
+            alert('Please select a company type');
+            return;
+        }
+        if (!issueType) {
+            alert('Please select an issue type');
+            return;
+        }
+        if (!phoneNumber || phoneNumber.length !== 10) {
+            alert('Please enter a valid 10-digit phone number');
+            return;
+        }
+
+        // Show modal and simulate call
+        const modal = document.getElementById('supportModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+
+        modalTitle.textContent = 'Connecting to Support';
+        modalMessage.textContent = 'Please wait while we connect you to a support specialist...';
+        modal.classList.remove('hidden');
+
+        setTimeout(() => {
+            modalMessage.textContent = `Connected to support for ${issueType} issue`;
+        }, 1500);
+    });
+
+    // Close modal button
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+        document.getElementById('supportModal').classList.add('hidden');
+    });
+</script>
+
+</body>
+</html>

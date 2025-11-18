@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About InstaCare Connect</title>
+<link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="components/navbar.js"></script>
+    <script src="components/header.js"></script>
+    <script src="components/footer.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <custom-navbar></custom-navbar>
+    <custom-header></custom-header>
+<main class="flex-grow container mx-auto px-4 py-12">
+        <section class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h1 class="text-4xl font-bold text-indigo-800 mb-4">About InstaCare Connect</h1>
+<p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Our mission is to provide seamless digital support through AI-powered solutions.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-800 mb-4">Our Story</h2>
+                    <p class="text-gray-600 mb-6">
+                        Founded in 2023, InstaCare Connect was born out of frustration with traditional customer support systems. 
+We set out to create a solution that combines artificial intelligence with human expertise to deliver 
+                        fast, accurate, and personalized support.
+                    </p>
+                    <p class="text-gray-600">
+                        Our platform connects users with the right support channels instantly, whether through AI chatbots, 
+                        voice assistants, or human specialists - all powered by our proprietary matching algorithm.
+                    </p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <img src="http://static.photos/technology/640x360/42" alt="AI Support" class="w-full h-auto rounded-lg mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Our Technology</h3>
+                    <p class="text-gray-600">
+                        Using advanced natural language processing and machine learning, our system understands your issues 
+                        and routes them to the best possible solution in real-time.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-indigo-50 rounded-xl p-8 mb-16">
+                <h2 class="text-2xl font-bold text-indigo-800 mb-6 text-center">Our Team</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow p-6 text-center">
+                        <img src="http://static.photos/people/200x200/1" alt="Team Member" class="w-32 h-32 rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Sarah Johnson</h3>
+                        <p class="text-indigo-600 mb-3">Founder & CEO</p>
+                        <p class="text-gray-600 text-sm">
+                            Former customer experience leader with 15+ years in tech support solutions.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6 text-center">
+                        <img src="http://static.photos/people/200x200/2" alt="Team Member" class="w-32 h-32 rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Mark Chen</h3>
+                        <p class="text-indigo-600 mb-3">CTO</p>
+                        <p class="text-gray-600 text-sm">
+                            AI and machine learning expert specializing in conversational interfaces.
+                        </p>
+                    </div>
+                    <div class="bg-white rounded-lg shadow p-6 text-center">
+                        <img src="http://static.photos/people/200x200/3" alt="Team Member" class="w-32 h-32 rounded-full mx-auto mb-4">
+                        <h3 class="text-xl font-semibold text-gray-800">Priya Patel</h3>
+                        <p class="text-indigo-600 mb-3">Head of Support</p>
+                        <p class="text-gray-600 text-sm">
+                            Customer support veteran with expertise in scaling support operations.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <custom-footer></custom-footer>
+
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
